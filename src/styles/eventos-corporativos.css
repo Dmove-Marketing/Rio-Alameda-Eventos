@@ -55,6 +55,22 @@
   pointer-events: none;
 }
 
+/* Overlay escuro sobre o vídeo/foto de fundo: garante contraste do texto do hero
+   (preto de 45% no topo a 62% embaixo, onde ficam subheadline e botão) */
+.hero-section::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1; /* acima do vídeo e da foto (mesmo z-index, vem depois no DOM), abaixo do .hero-container (z-index 2) */
+  background: linear-gradient(
+    to top,
+    rgba(0, 0, 0, 0.62) 0%,
+    rgba(0, 0, 0, 0.55) 55%,
+    rgba(0, 0, 0, 0.45) 100%
+  );
+  pointer-events: none;
+}
+
 /* Wistia Video Background */
 .video-background-wrapper {
   position: absolute;
@@ -122,6 +138,7 @@
   line-height: 1;
   color: #ffffff;
   text-transform: uppercase;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.6);
 }
 
 .hero-accent {
@@ -135,14 +152,28 @@
   margin-bottom: 15px;
 }
 
+/* Subheadline do hero. A fonte din-2014 só tem os pesos 300 e 400 no kit Typekit:
+   500 renderiza o 400 real (sem negrito sintético), saindo do light de antes. */
 .hero-description {
   font-family: 'din-2014', sans-serif;
-  font-size: 20px;
-  font-weight: 300;
-  line-height: 1.2;
+  font-size: 22px;
+  font-weight: 500;
+  line-height: 1.4;
   color: #ffffff;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.6);
   max-width: 730px;
   margin-top: 10px;
+}
+
+/* Filtro de público em destaque ("300 a 1.500 convidados"): texto branco (contraste
+   ≥ 4,5:1 mesmo sobre um pixel branco do vídeo) com sublinhado amarelo da marca */
+.hero-description strong {
+  font-weight: inherit;
+  color: #ffffff;
+  text-decoration: underline;
+  text-decoration-color: var(--color-yellow-light);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
 }
 
 .hero-actions {
@@ -857,7 +888,7 @@
   }
 
   .hero-description {
-    font-size: 18px;
+    font-size: 20px;
   }
 
   .equilibrio-section,
@@ -986,7 +1017,7 @@
   }
 
   .hero-description {
-    font-size: 16px;
+    font-size: 18px;
   }
 
   .btn-primary {
