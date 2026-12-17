@@ -27,7 +27,7 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: 50% 70%;
+  object-position: 62% 50%;
 }
 
 /* Escurece o topo e o rodapé para garantir leitura do logo, texto e botões */
@@ -184,7 +184,7 @@
 
 @media (min-width: 768px) {
   .bio-bg {
-    object-position: 50% 62%;
+    object-position: 50% 50%;
   }
 
   .bio-overlay {
