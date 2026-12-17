@@ -1,0 +1,245 @@
+---
+// Página "link na bio" do Instagram — seção única, mobile-first
+import Base from '../layouts/Base.astro';
+import config from '../../config.json';
+import Img from '../components/ui/Img.astro';
+import LeadForm from '../components/forms/LeadForm.astro';
+import '../styles/bio.css';
+import '@fontsource/bebas-neue';
+import '@fontsource/roboto/400.css';
+import '@fontsource/roboto/700.css';
+
+const siteUrl = 'https://www.rioalamedaeventos.com/';
+const enderecoCurto = 'Dentro do Clube Casa de Espanha';
+const enderecoCompleto =
+  'R. Maria Eugênia, 300 - Humaitá, Rio de Janeiro - RJ, 22261-080';
+const mapsUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
+  `Clube Casa de Espanha, ${enderecoCompleto}`
+)}`;
+---
+
+<Base
+  title="Rio Alameda Eventos | Instagram"
+  description="Um espaço para grandes eventos aos pés do Cristo Redentor. Estrutura e versatilidade para celebrações e encontros corporativos."
+  ogImage="https://eventos.rioalamedaeventos.com/images/og-image.jpg"
+  canonical="https://eventos.rioalamedaeventos.com/bio"
+  noIndex
+>
+  <main>
+  <section class="bio">
+    <Img
+      src="WhatsApp-Image-2025-01-14-at-11.28.09-1536x2048.jpeg"
+      alt=""
+      width={1200}
+      height={1600}
+      priority
+      class="bio-bg"
+    />
+    <div class="bio-overlay" aria-hidden="true"></div>
+
+    <div class="bio-content">
+      <header class="bio-header">
+        <Img
+          src="rio-alameda-sem-fundo-branca-e1758045596842.png"
+          alt="Rio Alameda Eventos"
+          width={160}
+          height={116}
+          priority
+          class="bio-logo"
+        />
+      </header>
+
+      <div class="bio-text">
+        <h1 class="bio-title">Um espaço para grandes eventos aos pés do <span>Cristo Redentor</span></h1>
+        <p class="bio-subtitle">Estrutura e versatilidade para celebrações e encontros corporativos</p>
+      </div>
+
+      <nav class="bio-links" aria-label="Links do Rio Alameda">
+        <a
+          class="bio-btn bio-btn--primary"
+          href={mapsUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          data-bio-track="endereco"
+        >
+          <svg class="bio-btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0Z" />
+            <circle cx="12" cy="10" r="3" />
+          </svg>
+          <span class="bio-btn-text">
+            <span class="bio-btn-label">Endereço</span>
+            <span class="bio-btn-hint">{enderecoCurto} · R. Maria Eugênia, 300 · Humaitá</span>
+          </span>
+        </a>
+
+        <a
+          class="bio-btn bio-btn--ghost"
+          href={siteUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          data-bio-track="site"
+        >
+          <svg class="bio-btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="10" />
+            <path d="M2 12h20" />
+            <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10Z" />
+          </svg>
+          <span class="bio-btn-text">
+            <span class="bio-btn-label">Site</span>
+            <span class="bio-btn-hint">rioalamedaeventos.com</span>
+          </span>
+        </a>
+      </nav>
+    </div>
+  </section>
+
+  <!-- Formulário padrão do site (mesmo webhook e form_id das demais páginas) -->
+  <section class="bio-contato" id="contato">
+    <div class="bio-contato-container">
+      <div class="bio-contato-info">
+        <h2 class="bio-contato-title">Solicite um <span>orçamento</span></h2>
+        <p class="bio-contato-text">Preencha seus dados e receba um orçamento personalizado para seu evento.</p>
+      </div>
+      <div class="bio-form-card">
+        <LeadForm
+          formId="lead-form"
+          project={config.project_slug}
+          submitUrl={config.forms['lead-form'].webhooks[0]}
+          redirectUrl={config.forms['lead-form'].redirect_on_success}
+          submitText="ENVIAR SOLICITAÇÃO"
+          honeypot
+          fields={[
+            { name: 'nome',       type: 'text',     placeholder: 'Nome completo',              required: true },
+            { name: 'telefone',   type: 'text',     placeholder: 'WhatsApp',                   required: true },
+            { name: 'email',      type: 'email',    placeholder: 'E-mail',                     required: true },
+            { name: 'empresa',    type: 'text',     placeholder: 'Empresa (opcional)',         required: false },
+            { name: 'tipo', type: 'select', placeholder: '', required: true, options: [
+              { value: '', label: 'Tipo de evento', disabled: true, selected: true },
+              { value: 'Feiras corporativas', label: 'Feiras corporativas' },
+              { value: 'Congressos', label: 'Congressos' },
+              { value: 'Convenções', label: 'Convenções' },
+              { value: 'Treinamentos empresariais', label: 'Treinamentos empresariais' },
+              { value: 'Lançamentos de produtos', label: 'Lançamentos de produtos' },
+              { value: 'Eventos institucionais', label: 'Eventos institucionais' },
+              { value: 'Colações de grau', label: 'Colações de grau' },
+              { value: 'Aniversário', label: 'Aniversário' },
+              { value: 'Aniversário debutante', label: 'Aniversário debutante' },
+              { value: 'Casamento', label: 'Casamento' },
+              { value: 'Mini wedding', label: 'Mini wedding' },
+              { value: 'Bodas', label: 'Bodas' },
+              { value: 'Formatura', label: 'Formatura' },
+              { value: 'Festa temática', label: 'Festa temática' },
+              { value: 'Confraternização social', label: 'Confraternização social' },
+              { value: 'Outros', label: 'Outros' }
+            ]},
+            { name: 'convidados', type: 'text',     placeholder: 'N° de Convidados',           required: true },
+            { name: 'data',       type: 'text',     placeholder: 'Data do Evento',             required: true },
+            { name: 'horario',    type: 'text',     placeholder: 'Horário (Início/Término)',    required: true },
+            { name: 'mensagem',   type: 'textarea', placeholder: 'Detalhes adicionais (opcional)', required: false },
+          ]}
+        />
+      </div>
+    </div>
+  </section>
+  </main>
+
+  <footer class="bio-footer">
+    <div class="bio-footer-container">
+      <Img
+        src="rio-alameda-sem-fundo-branca-e1758045596842.png"
+        alt="Rio Alameda Eventos"
+        width={120}
+        height={87}
+        class="bio-footer-logo"
+      />
+      <p class="bio-footer-copy">Copyright © 2026 Rio Alameda Eventos - Todos os direitos reservados</p>
+      <div class="bio-footer-credits">
+        <span>Desenvolvido por:</span>
+        <a
+          href="https://dmove.com.br/?utm_source=lp&utm_medium=rio+alameda&utm_campaign=bio"
+          target="_blank"
+          rel="noopener"
+        >
+          <Img src="logo-dmove.png" alt="Dmove" width={80} height={18} class="bio-footer-dmove" />
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Datepicker flatpickr — mesmo carregamento assíncrono (CDN) e locale pt-BR das LPs
+    async function loadFlatpickr(): Promise<boolean> {
+      if ((window as any).flatpickr) return true;
+
+      try {
+        if (!document.querySelector('link[href*="flatpickr"]')) {
+          const link = document.createElement('link');
+          link.rel = 'stylesheet';
+          link.href = 'https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css';
+          document.head.appendChild(link);
+        }
+
+        await new Promise<void>((resolve, reject) => {
+          const script = document.createElement('script');
+          script.src = 'https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.js';
+          script.async = true;
+          script.onload = () => resolve();
+          script.onerror = () => reject(new Error('Falha ao carregar flatpickr'));
+          document.head.appendChild(script);
+        });
+        return true;
+      } catch (err) {
+        console.error(err);
+        return false;
+      }
+    }
+
+    async function initDatePicker() {
+      const fields = document.querySelectorAll('input[name="data"]');
+      if (fields.length === 0) return;
+
+      const loaded = await loadFlatpickr();
+      if (!loaded) return;
+
+      const portugueseLocale = {
+        weekdays: {
+          shorthand: ['Dom', 'Seg', 'Ter', 'Qua', 'Qui', 'Sex', 'Sáb'],
+          longhand: ['Domingo', 'Segunda-feira', 'Terça-feira', 'Quarta-feira', 'Quinta-feira', 'Sexta-feira', 'Sábado'],
+        },
+        months: {
+          shorthand: ['Jan', 'Fev', 'Mar', 'Abr', 'Mai', 'Jun', 'Jul', 'Ago', 'Set', 'Out', 'Nov', 'Dez'],
+          longhand: ['Janeiro', 'Fevereiro', 'Março', 'Abril', 'Maio', 'Junho', 'Julho', 'Agosto', 'Setembro', 'Outubro', 'Novembro', 'Dezembro'],
+        },
+        firstDayOfWeek: 1,
+        rangeSeparator: ' até ',
+        ordinal: () => 'º',
+      };
+
+      fields.forEach((field) => {
+        if ((field as any)._flatpickr) return;
+        (window as any).flatpickr?.(field, {
+          disableMobile: true,
+          dateFormat: 'd/m/Y',
+          locale: portugueseLocale,
+        });
+      });
+    }
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', initDatePicker);
+    } else {
+      initDatePicker();
+    }
+
+    // Evento de clique para o GTM (mesmo padrão dataLayer do restante do site)
+    document.querySelectorAll<HTMLAnchorElement>('[data-bio-track]').forEach((link) => {
+      link.addEventListener('click', () => {
+        (window as any).dataLayer = (window as any).dataLayer || [];
+        (window as any).dataLayer.push({
+          event: 'bio_click',
+          bio_link: link.dataset.bioTrack,
+        });
+      });
+    });
+  </script>
+</Base>

@@ -1,0 +1,430 @@
+/* ========================================
+   Página Bio (link na bio do Instagram)
+   Mobile-first — seção única na vertical
+   ======================================== */
+
+.bio {
+  --bio-yellow: #f2b516;
+  --bio-yellow-light: #fdc71a;
+  --bio-dark: #2a2a29;
+
+  position: relative;
+  isolation: isolate;
+  min-height: 100vh;
+  min-height: 100svh;
+  display: flex;
+  justify-content: center;
+  overflow: hidden;
+  color: #ffffff;
+  background: var(--bio-dark);
+}
+
+/* Foto de fundo */
+.bio-bg {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 70%;
+}
+
+/* Escurece o topo e o rodapé para garantir leitura do logo, texto e botões */
+.bio-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    linear-gradient(180deg, rgba(20, 20, 20, 0.7) 0%, rgba(20, 20, 20, 0.35) 30%, rgba(20, 20, 20, 0.55) 55%, rgba(20, 20, 20, 0.92) 100%);
+}
+
+/* Coluna de conteúdo */
+.bio-content {
+  width: 100%;
+  max-width: 480px;
+  min-height: inherit;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  gap: 32px;
+  /* Folga embaixo para o botão flutuante do WhatsApp não cobrir o último botão */
+  padding: max(40px, env(safe-area-inset-top)) 20px calc(96px + env(safe-area-inset-bottom));
+  text-align: center;
+}
+
+.bio-header {
+  display: flex;
+  justify-content: center;
+}
+
+.bio-logo {
+  width: 130px;
+  height: auto;
+  filter: drop-shadow(0 2px 12px rgba(0, 0, 0, 0.45));
+}
+
+/* Texto */
+.bio-text {
+  margin-top: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.bio-title {
+  font-family: 'Bebas Neue', sans-serif;
+  font-weight: 400;
+  font-size: clamp(2.4rem, 11.5vw, 3.4rem);
+  line-height: 1;
+  letter-spacing: 0.01em;
+  text-transform: uppercase;
+  text-shadow: 0 2px 16px rgba(0, 0, 0, 0.5);
+}
+
+.bio-title span {
+  color: var(--bio-yellow);
+}
+
+.bio-subtitle {
+  font-family: 'Roboto', sans-serif;
+  font-size: 1.0625rem;
+  line-height: 1.5;
+  color: rgba(255, 255, 255, 0.92);
+  text-shadow: 0 1px 10px rgba(0, 0, 0, 0.5);
+}
+
+/* Botões */
+.bio-links {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.bio-btn {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+  min-height: 64px;
+  padding: 12px 20px;
+  border-radius: 14px;
+  text-align: left;
+  font-family: 'Roboto', sans-serif;
+  border: 2px solid transparent;
+  transition:
+    transform 200ms ease,
+    background-color 200ms ease,
+    border-color 200ms ease;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.bio-btn:active {
+  transform: scale(0.98);
+}
+
+.bio-btn:focus-visible {
+  outline: 3px solid #ffffff;
+  outline-offset: 3px;
+}
+
+.bio-btn--primary {
+  background: var(--bio-yellow);
+  color: var(--bio-dark);
+}
+
+.bio-btn--ghost {
+  background: rgba(20, 20, 20, 0.45);
+  border-color: rgba(255, 255, 255, 0.85);
+  color: #ffffff;
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+}
+
+.bio-btn-icon {
+  flex: none;
+  width: 26px;
+  height: 26px;
+}
+
+.bio-btn-text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.bio-btn-label {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 1.6rem;
+  line-height: 1.05;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.bio-btn-hint {
+  font-size: 0.8125rem;
+  line-height: 1.35;
+  opacity: 0.85;
+}
+
+/* Desktop: mesma coluna centralizada sobre a foto em tela cheia */
+@media (hover: hover) {
+  .bio-btn--primary:hover {
+    background: var(--bio-yellow-light);
+    transform: translateY(-2px);
+  }
+
+  .bio-btn--ghost:hover {
+    background: rgba(255, 255, 255, 0.16);
+    transform: translateY(-2px);
+  }
+}
+
+@media (min-width: 768px) {
+  .bio-bg {
+    object-position: 50% 62%;
+  }
+
+  .bio-overlay {
+    background:
+      linear-gradient(180deg, rgba(20, 20, 20, 0.7) 0%, rgba(20, 20, 20, 0.65) 50%, rgba(20, 20, 20, 0.88) 100%);
+  }
+
+  .bio-content {
+    justify-content: center;
+    gap: 40px;
+    padding-block: 56px;
+    padding-bottom: 56px;
+  }
+
+  .bio-text {
+    margin-top: 0;
+  }
+
+  .bio-logo {
+    width: 160px;
+  }
+
+  .bio-title {
+    font-size: 3.6rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bio-btn {
+    transition: none;
+  }
+}
+
+/* ========================================
+   Formulário (após os botões)
+   ======================================== */
+
+.bio-contato {
+  padding: 56px 20px;
+  background: #353533;
+  color: #ffffff;
+}
+
+.bio-contato-container {
+  width: 100%;
+  max-width: 480px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+
+.bio-contato-info {
+  text-align: center;
+}
+
+.bio-contato-title {
+  font-family: 'Bebas Neue', sans-serif;
+  font-weight: 400;
+  font-size: clamp(2.4rem, 11vw, 3.2rem);
+  line-height: 1;
+  letter-spacing: 0.01em;
+  text-transform: uppercase;
+}
+
+.bio-contato-title span {
+  color: #f2b516;
+}
+
+.bio-contato-text {
+  margin-top: 12px;
+  font-family: 'Roboto', sans-serif;
+  font-size: 1rem;
+  line-height: 1.5;
+  color: rgba(255, 255, 255, 0.9);
+}
+
+.bio-form-card {
+  padding: 24px 20px;
+  border-radius: 20px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(255, 255, 255, 0.03);
+}
+
+/* Especificidade (3 classes) maior que os estilos com escopo do LeadForm, sem usar !important */
+.bio-form-card .lead-form {
+  max-width: 100%;
+}
+
+.bio-form-card .lead-form .form-input,
+.bio-form-card .lead-form .form-select,
+.bio-form-card .lead-form .form-textarea {
+  min-height: 52px;
+  padding: 12px 16px;
+  border: 0;
+  border-bottom: 1px solid #000000;
+  border-radius: 10px;
+  background: #ffffff;
+  color: #000000;
+  font-family: 'Roboto', sans-serif;
+  font-size: 1rem; /* 16px evita o zoom automático do iOS ao focar */
+}
+
+.bio-form-card .lead-form .form-textarea {
+  min-height: 96px;
+  resize: vertical;
+}
+
+.bio-form-card .lead-form .form-input::placeholder,
+.bio-form-card .lead-form .form-textarea::placeholder {
+  color: #6b6b6b;
+}
+
+.bio-form-card .lead-form .form-input:focus,
+.bio-form-card .lead-form .form-select:focus,
+.bio-form-card .lead-form .form-textarea:focus {
+  outline: 2px solid #f2b516;
+  outline-offset: 1px;
+}
+
+.bio-form-card .lead-form .form-submit {
+  min-height: 56px;
+  padding: 14px 0;
+  border: 1px solid #f2b516;
+  border-radius: 10px;
+  background: #fdc71a;
+  color: #000000;
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 1.6rem;
+  font-weight: 400;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  transition:
+    background-color 200ms ease,
+    color 200ms ease;
+}
+
+.bio-form-card .lead-form .form-submit:hover {
+  background: #2a2a29;
+  color: #fdc71a;
+  border-color: #fdc71a;
+}
+
+.bio-form-card .lead-form .form-footer,
+.bio-form-card .lead-form .form-success-text {
+  color: rgba(255, 255, 255, 0.75);
+}
+
+.bio-form-card .lead-form .form-success-title {
+  color: #ffffff;
+}
+
+.bio-form-card .lead-form .form-success-icon {
+  background: #f2b516;
+}
+
+.bio-form-card .lead-form .form-success-icon svg {
+  stroke: #2a2a29;
+}
+
+/* ========================================
+   Rodapé
+   ======================================== */
+
+.bio-footer {
+  background: #141414;
+  color: #ffffff;
+  font-family: 'Roboto', sans-serif;
+  font-size: 0.75rem;
+  /* Folga extra para o botão flutuante do WhatsApp não cobrir o rodapé */
+  padding: 32px 20px calc(88px + env(safe-area-inset-bottom));
+}
+
+.bio-footer-container {
+  max-width: 480px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  text-align: center;
+}
+
+.bio-footer-logo {
+  width: 120px;
+  height: auto;
+}
+
+.bio-footer-copy {
+  color: rgba(255, 255, 255, 0.85);
+  line-height: 1.5;
+}
+
+.bio-footer-credits {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.bio-footer-dmove {
+  width: 80px;
+  height: auto;
+}
+
+@media (min-width: 768px) {
+  .bio-contato {
+    padding: 72px 20px;
+  }
+
+  .bio-form-card {
+    padding: 32px;
+  }
+
+  .bio-footer {
+    padding-bottom: 32px;
+  }
+
+  .bio-footer-container {
+    max-width: 1140px;
+    flex-direction: row;
+    justify-content: space-between;
+    text-align: left;
+  }
+
+  .bio-footer-container > * {
+    flex: 1;
+  }
+
+  .bio-footer-logo {
+    order: 2;
+    flex: 0 0 auto;
+    margin: 0 auto;
+  }
+
+  .bio-footer-copy {
+    order: 1;
+  }
+
+  .bio-footer-credits {
+    order: 3;
+    justify-content: flex-end;
+  }
+}
